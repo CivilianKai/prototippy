@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype Combat Sandbox</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Prototype Combat Sandbox</p>
+        <h1>State Combat Test Client</h1>
+        <p class="intro">
+          Minimal browser sandbox for simultaneous-turn combat. Pick actions for both sides, inspect the predicted
+          resolution order, and watch states, energy, tags, and statuses evolve turn by turn.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <span>Turn</span>
+          <strong id="turnLabel">1</strong>
+        </div>
+        <div class="stat-chip">
+          <span>Battle State</span>
+          <strong id="battleStateLabel">Live</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar panel">
+      <div class="toolbar-group">
+        <label for="leftMonsterSelect">Left Monster</label>
+        <select id="leftMonsterSelect"></select>
+      </div>
+      <div class="toolbar-group">
+        <label for="rightMonsterSelect">Right Monster</label>
+        <select id="rightMonsterSelect"></select>
+      </div>
+      <div class="toolbar-group toolbar-actions">
+        <button id="resetBattleButton" class="secondary-button">Reset Battle</button>
+        <button id="resolveTurnButton" class="primary-button">Resolve Turn</button>
+      </div>
+    </section>
+
+    <main class="arena">
+      <section class="combatant-column panel" id="leftPanel">
+        <div id="leftCard"></div>
+      </section>
+
+      <section class="center-column">
+        <div class="panel">
+          <h2>Predicted Priority Order</h2>
+          <div id="predictedOrder" class="order-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Resolution Notes</h2>
+          <div id="resolutionNotes" class="notes-box"></div>
+        </div>
+
+        <div class="panel log-panel">
+          <div class="panel-heading">
+            <h2>Combat Log</h2>
+            <button id="clearLogButton" class="ghost-button">Clear Log</button>
+          </div>
+          <div id="combatLog" class="combat-log"></div>
+        </div>
+      </section>
+
+      <section class="combatant-column panel" id="rightPanel">
+        <div id="rightCard"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
